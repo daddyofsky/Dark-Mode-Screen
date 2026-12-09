@@ -9,6 +9,7 @@ let greenLabel = document.getElementById("greenLabel");
 let blueLabel = document.getElementById("blueLabel");
 let alphaLabel = document.getElementById("alphaLabel");
 let resetBtn = document.getElementById("reset");
+let scheduleSettingsBtn = document.getElementById("scheduleSettings");
 let currClr;
 let toggle = false;
 async function btnClicked() {
@@ -44,6 +45,7 @@ async function btnClicked() {
   });
 }
 fullBtn.addEventListener("click", btnClicked);
+scheduleSettingsBtn.addEventListener("click", () => browser.runtime.openOptionsPage());
 redSlider.addEventListener("input", event => {
   currClr[0] = event.target.value;
   redLabel.textContent = "Red: " + currClr[0];

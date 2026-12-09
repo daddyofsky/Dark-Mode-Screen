@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <style>
@@ -34,10 +34,39 @@
         top: 5px;
         border: none;
       }
+      #scheduleControls {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+      }
+      .scheduleTimes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 12px 0;
+      }
+      #scheduleForm :focus-visible {
+        outline: 2px solid #8ac9ff;
+        outline-offset: 2px;
+      }
     </style>
   </head>
   <body>
     <h1>Dark Mode Screen Settings</h1>
+    <form class="container" id="scheduleForm" aria-labelledby="scheduleHeading">
+      <h2 id="scheduleHeading">Daily schedule</h2>
+      <p>Uses your local time. An earlier end time means the schedule ends the next day.</p>
+      <fieldset id="scheduleControls" disabled>
+        <label><input type="checkbox" id="scheduleEnabled"> Use daily schedule</label>
+        <div class="scheduleTimes">
+          <label>Start time <input type="time" id="scheduleStart" value="18:00" required disabled></label>
+          <label>End time <input type="time" id="scheduleEnd" value="07:30" required disabled></label>
+        </div>
+        <button type="submit">Save schedule</button>
+      </fieldset>
+      <p id="scheduleStatus" role="status"></p>
+    </form>
     <div class="container">
       <h2>Color:</h2>
       <div class="colorPicker">
